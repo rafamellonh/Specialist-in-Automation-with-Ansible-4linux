@@ -1,0 +1,20 @@
+--- 
+- name: Start NFS Ubuntu
+  service:
+    name: nfs-kernel-server
+    state: started
+
+- name: Start NFS CentOS
+  service:
+    name: nfs-server
+    state: started
+
+- name: Restart NFS Ubuntu
+  service:
+    name: nfs-kernel-server
+    state: restarted
+
+- name: Restarted NFS CentOS
+  service:
+    name: nfs-server
+    state: restarted

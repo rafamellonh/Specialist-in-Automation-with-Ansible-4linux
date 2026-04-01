@@ -1,0 +1,42 @@
+---
+- name: Inicia o servico rpcbind
+  service:
+    name: rpcbind
+    state: started
+
+- name: Definie o arquivo de configuracao do servidor Ubuntu
+  when: ansible_os_family == "Debian"
+  copy:
+    src: exports
+    dest: /etc/exports
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Restart NFS Ubuntu
+
+- name: Define o arquivo de configuracao do servidor NFS no RedHar
+  when: ansible_os_family == "RedHat"
+  copy:
+    src: exports
+    dest: /etc/exports
+    ownner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Restart NFS Centos
+
+- name: Verifica se o diretorio /opt/site/admin existe
+  stat:
+    path: /opt/site/admin
+  register: stat_site
+
+- name: Criando o diretorrio do site 
+  when: not stat_site.stat.exists
+  copy:
+    src: site/
+    dest: /opt/site
+    owner: root
+    group: root
+    mode: "0755"
+  tags: nfs

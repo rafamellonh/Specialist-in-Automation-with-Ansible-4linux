@@ -1,0 +1,8 @@
+---
+- name: Importa taks install ngix
+  ansible.builtin.import_tasks:
+    file: install.yml
+
+- name: Importa task configura nginx
+  ansible.builtin.import_tasks:
+    file: configure.yml

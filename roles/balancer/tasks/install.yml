@@ -1,0 +1,32 @@
+---
+- name: Instala servidor nginx
+  when: ansible_os_family == "Debian"
+  apt: 
+    name: nginx
+    state: present
+    update_cache: yes
+  notify: 
+    - Start nginx Ubuntu
+  tags: 
+    - balancer
+  
+- name: Instala Nginx RedHad
+  when: ansible_os_family == "Redhat"
+  dnf:
+    name: nginx
+    state: present
+  notify:
+    - Start nginx RedHat
+  tags:
+    - balancer
+    
+
+- name: Ativa o servico do nginx RedHat
+  when: ansible_os_family == "RedHat"
+  systemd:
+    name: nginx
+    stated: started
+    enabled: ye
+  tags:
+    - balancer
+  

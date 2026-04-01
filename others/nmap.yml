@@ -1,0 +1,6 @@
+
+plugin: nmap
+address: 192.168.40.0/24
+exclude: 192.168.40.203
+ports: false
+strict: false

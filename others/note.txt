@@ -1,0 +1,39 @@
+# Criar vault 
+ansible-vault create group_vars/windows.yml
+
+# Cria o arquivo ansible.cfg comentado
+ansible-config init --disabled  > ansible.cfg
+
+
+
+# Documnetar 
+
+Instalar nmap
+apt install nmap
+
+adicionar nas configuracoes do ansible.cfg na secao plugins o nmap
+enable_plugins=host_list, script, auto, yaml, ini, toml, nmap
+
+criar um arquivo nmap.yml
+
+plugin:nmap
+address: 192.168.40.0/24
+exclude: 192.168.40.203
+ports: false
+strict: false
+
+ansible-inventory -i ../nmap.yml --list -y
+
+
+
+### comandos 
+ansible-doc package | head -5
+ansible-doc user | grep EXAMPLES -A 15
+ansible-doc -l
+
+ansible-playbook -i inventory modules/2-nginx.yml --start-at-task="Testa a instalacao"  --ask-vault-pass
+ansible-playbook -i inventory modules/2-nginx.yml --step --ask-vault-pass
+
+ansible-playbook -i inventory playbooks/main.yml --list-tags --ask-vault-pass
+ansible-playbook -i inventory playbooks/main.yml --list-tasks --tags nfs --ask-vault-pass
+ansible-playbook -i inventory playbooks/main.yml --tag packages --limite webserver1 --ask-vault-pass

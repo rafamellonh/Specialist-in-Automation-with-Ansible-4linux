@@ -1,0 +1,42 @@
+---
+- name: Install Nginx
+  hosts: lb
+  become: true
+  pre_tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+  tasks:
+    - name: Install server nginx
+      apt:
+        name: nginx
+        state: present
+      register: nginx_installed
+      notify:
+        - Start nginx
+    
+    - name: Define o arquivo de configuracao do nginx
+      when: nginx_installed is success
+      copy:
+        src: /home/rafael/ansible/lab01/files/nginx.conf
+        dest: /etc/nginx/nginx.conf
+        owner: root
+        group: root
+        mode: '0644'
+      notify:
+        - Restart nginx
+  post_tasks:
+    - name: Testa a instalacao
+      uri:
+        url: http://192.168.40.201
+  
+  handlers:
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted

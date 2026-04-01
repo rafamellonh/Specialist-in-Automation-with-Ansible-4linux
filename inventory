@@ -1,0 +1,31 @@
+[lb]
+vm-ansible01 ansible_host=192.168.40.201
+#vm-ubuntu03 ansible_host=192.168.40.112
+
+[webservers]
+vm-ansible02 ansible_host=192.168.40.202
+vm-ansible04 ansible_host=192.168.40.204
+
+[db]
+vm-ansible05 ansible_host=192.168.40.205
+
+
+[localhost]
+#localhost ansible_connection=local
+
+[linux:children]
+lb
+db
+webservers
+
+
+[windows]
+vm-ansible03 ansible_host=192.168.40.203
+
+[windows:vars]
+ansible_user=rafael
+ansible_password="abc,123"
+ansible_connection=winrm
+ansible_winrm_transport=ntlm
+ansible_port=5985
+ansible_winrm_server_cert_validation=ignore

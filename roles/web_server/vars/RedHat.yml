@@ -1,0 +1,5 @@
+---
+package_redhat:
+  - httpd
+  - php
+  - php-mysql

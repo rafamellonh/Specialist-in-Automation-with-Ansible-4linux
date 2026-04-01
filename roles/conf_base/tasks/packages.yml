@@ -1,0 +1,16 @@
+--- 
+- name: Install packages
+  when: ansible_os_family == "Debian"
+  apt: 
+    name: "{{ packages_debian}}"
+    state: present
+    update_cache: yes
+  tags: packages
+
+- name: Install packages RedHat
+  when: ansible_os_family == "Redhat"
+  yum: 
+    name : "{{ packages_redhat}}"
+    state: present
+  tags: packages
+

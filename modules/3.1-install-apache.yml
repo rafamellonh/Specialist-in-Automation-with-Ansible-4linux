@@ -1,0 +1,29 @@
+---
+- name: Instala pacotes para suporte a PHP no apache em distribuicoes Debian/ubuntu
+  when: ansible_os_family == "Debian"
+  apt:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - apache2
+    - libapache2-mod-php
+    - php
+    - php-mysql
+  register: php_packages_ubuntu_installed
+  notify:
+    - Restart apache
+
+- name: Instala pacotes para suporte a PHP no apache em distribuicoes RedHat
+  when: ansible_os_family == "RedHat"
+  dnf:
+    name: "{{ item}}" 
+    state: present
+  loop:
+    - epel-release
+    - httpd
+    - php
+    - php-mysqlnd
+  register: php_packages_centos_installed
+  notify: 
+    - Restart httpd
+

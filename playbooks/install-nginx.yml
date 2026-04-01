@@ -1,0 +1,14 @@
+- name: Install Web Server
+  hosts: linux
+  become: true
+
+  tasks: 
+    - name: Install Nginx
+      package: 
+        name: nginx
+        state: absent
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: started

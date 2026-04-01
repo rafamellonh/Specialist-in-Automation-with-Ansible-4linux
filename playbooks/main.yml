@@ -1,0 +1,41 @@
+---
+- name: Apply conf_base role to all hosts
+  hosts: lb, webservers, db
+  roles:
+    - conf_base
+  tags: conf_base
+
+- name: Install and configure NFS server
+  hosts: lb
+  become: true
+  roles:
+    - nfs_server
+  tags: nfs
+
+- name: Install e configure LB
+  hosts: lb
+  become: true
+  roles: 
+    - balancer
+  tags: balancer
+
+- name: Install e configure webservers
+  hosts: webservers
+  become: true
+  roles:
+    - web_server
+  tags: webservers
+
+- name: Install e configure db
+  hosts: db
+  become: true
+  roles:
+    - mysql_server
+  tags: mysql
+
+- name: Install e configure monitoring
+  hosts: localhost
+  become: true
+  roles:
+    - monitoring
+  tags: monitoring

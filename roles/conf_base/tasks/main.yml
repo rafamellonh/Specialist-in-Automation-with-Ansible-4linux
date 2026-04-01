@@ -1,0 +1,11 @@
+---
+- name: Padroniza o arquivo hosts
+  import_tasks: hosts.yml
+
+- name: Instala pacotes base
+  import_tasks: packages.yml
+
+- name: Adicionar usuario HelpDesk e DevOps
+  ansible.builtin.import_tasks: users.yml
+    
+# tasks file for conf_base

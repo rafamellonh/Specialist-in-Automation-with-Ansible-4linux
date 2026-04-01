@@ -1,0 +1,24 @@
+---
+- name: Start nginx Ubuntu
+  #when: ansible_os_family == "Debian"
+  service: 
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Start nginx Redhat
+  service: 
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Restart nginx Ubuntu
+  service:
+    name: nginx
+    state: restarted
+
+
+- name: Restart nginx RedHat
+  service:
+    name: nginx
+    state: restarted

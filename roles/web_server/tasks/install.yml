@@ -1,0 +1,31 @@
+---
+- name: Include variables
+  ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
+  tags: web
+
+- name: Install Apache
+  when: ansible_os_family == "Debian"
+  apt:
+    name: "{{ packages_debian }}"
+    state: present
+    update_cache: yes
+  notify: 
+    - Start Apache
+  tags: web-debian
+
+- name: Install Httpd
+  when: ansible_os_family == "RedHat"
+  yum:
+    name: "{{ packages_redhat }}"
+    state: present
+  notify:
+    - Start Httpd
+  tags: web-redhat
+
+- name: Start httpd
+  when: ansible_os_family == "RedHat"
+  systemd:
+    name: httpd
+    state: staterd
+    enabled: yes
+  tags: web-redhat

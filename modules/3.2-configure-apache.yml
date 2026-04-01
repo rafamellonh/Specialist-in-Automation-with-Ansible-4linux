@@ -1,0 +1,29 @@
+--- 
+- name: Remove o arquivo index.html
+  when:
+    - ansible_os_family == "Debian"
+    - php_packages_ubuntu_installed is success
+  file:
+    path: /var/www/html/index.html
+    state: absent
+- name : Define o arquivo de configuracao para testar suporte PHP em distribuicoes Debian
+  when:
+    - ansible_os_family == "Debian"
+    - php_packages_ubuntu_installed is success
+  copy:
+    src: /home/rafael/ansible/lab01/files/index.php
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: "0644"
+
+- name: Define o arquivo de configuracao para testar suporte PHP em distribuicoes RedHat
+  when:
+    - ansible_os_family == "RedHat"
+    - php_packages_centos_installed is success
+  copy:
+    src: /home/rafael/ansible/lab01/files/index.php
+    dest: /var/www/html/index.php
+    owner: apache
+    group: apache
+    mode: "0644"

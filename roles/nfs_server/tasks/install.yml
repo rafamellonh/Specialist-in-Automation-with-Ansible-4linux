@@ -1,0 +1,27 @@
+---
+- name: Instala servidor NFS no Ubuntu
+  when: ansible_os_family == "Debian"
+  apt:
+    name: nfs-kernel-server
+    state: present
+    update_cache: true
+  notify:
+    - Start NFS Ubuntu
+  tags: nfs
+
+- name: Instala servidor NFS no RedHat
+  when: ansible_os_family == "RedHat"
+  yum:
+    name: nft-utils
+    state: present
+  notify:
+    - Start NFS CentOs
+  tags: nfs
+
+- name: Inicia e Ativa na inicializacao o servico NFS
+  when: ansible_os_family == "RedHat"
+  systemd:
+    name: nfs-server
+    state: started
+    enabled: true
+  tags: nfs

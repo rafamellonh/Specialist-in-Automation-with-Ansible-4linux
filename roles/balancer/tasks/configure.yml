@@ -1,0 +1,27 @@
+---
+- name: Define o arquivo de configuracao do nginx Debian
+  when: ansible_os_family == "Debian"
+  template:
+    src: nginx-debian.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: 
+    - Restart nginx Ubuntu
+  tags: 
+    - balancer
+
+- name: Define o arquivo de configuracao do nginx RedHad
+  when: ansible_distribution == "RedHat"
+  template:
+    src: nginx-redhat.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: 
+    - Restart nginx RedHat
+  tags:
+    - balancer
+

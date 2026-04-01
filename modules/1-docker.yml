@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  become: yes
+  tasks:
+    - name: Adiciona a chave GPG para o repositorio office do docker
+      apt_key:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        state: present
+      register: add_key
+    - name: Adiciona o repositorio do docker
+      when: add_key is success
+      apt_repository:
+        repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+        state: present
+      register: add_repo_docker
+    - name: Instala o Docker
+      when: add_repo_docker is success
+      apt:
+        name: docker-ce
+        state: present
+        update_cache: yes

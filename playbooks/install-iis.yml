@@ -1,0 +1,8 @@
+- name: Install IIS Web server
+  hosts: windows
+  
+  tasks:
+    - name: Install IIS
+      ansible.windows.win_feature:
+        name: web-server
+        state: absent
