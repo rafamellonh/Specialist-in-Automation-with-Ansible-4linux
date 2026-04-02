@@ -33,26 +33,62 @@ It covers scenarios ranging from small environments to large-scale infrastructur
 
 ```bash
 .
-├── inventories/
-│   ├── hosts
-│   └── group_vars/
-├── playbooks/
-│   ├── site.yml
-│   └── test.yml
-├── roles/
-│   └── conf_base/
+├── awx/
 ├── files/
-├── templates/
+├── group_vars/
+├── modules/
+├── others/
+├── playbooks/
+├── private_key/
+├── roles/
+│   ├── balancer/
+│   ├── conf_base/
+│   ├── monitoring/
+│   ├── mysql_server/
+│   ├── nfs_server/
+│   └── web_server/
+├── venv/
+├── inventory
+├── inventory-awx
+├── ansible.cfg
 └── README.md
 ```
 
 ### 📌 Description
 
-- **inventories/** → hosts and group definitions  
-- **playbooks/** → main automation logic  
-- **roles/** → modular and reusable components  
+- **awx/** → AWX configs and documentation  
 - **files/** → static files  
-- **templates/** → dynamic templates (Jinja2)  
+- **group_vars/** → group variables  
+- **modules/** → modular playbooks  
+- **others/** → notes, docs, and exercises  
+- **playbooks/** → main automation logic  
+- **private_key/** → SSH keys (lab only)  
+- **roles/** → modular and reusable components  
+- **inventory / inventory-awx** → environments definitions  
+
+---
+
+## 🌐 Inventory
+
+```ini
+[lb]
+vm-ansible01 ansible_host=192.168.40.201
+
+[webservers]
+vm-ansible02 ansible_host=192.168.40.202
+vm-ansible04 ansible_host=192.168.40.204
+
+[db]
+vm-ansible05 ansible_host=192.168.40.205
+
+[linux:children]
+lb
+db
+webservers
+
+[windows]
+vm-ansible03 ansible_host=192.168.40.203
+```
 
 ---
 
@@ -65,12 +101,8 @@ This repository includes the main topics from the course:
 - Roles creation and usage  
 - Jinja2 templating  
 - Variables management  
-- Ansible Vault (security)  
-- Molecule (testing)  
-- Ansible Galaxy (reusability)  
 - AWX integration  
-
-The course also includes real-world scenarios such as automating full environments (e.g., LAMP stack), reinforcing Infrastructure as Code (IaC) concepts.
+- Multi-tier infrastructure automation (LB, Web, DB)  
 
 ---
 
@@ -99,17 +131,7 @@ cd Specialist-in-Automation-with-Ansible-4linux
 Edit the file:
 
 ```bash
-inventories/hosts
-```
-
-Example:
-
-```ini
-[webservers]
-server1 ansible_host=192.168.0.10
-
-[db]
-server2 ansible_host=192.168.0.20
+inventory
 ```
 
 ---
@@ -117,7 +139,7 @@ server2 ansible_host=192.168.0.20
 ### 3. Run a playbook
 
 ```bash
-ansible-playbook -i inventories/hosts playbooks/site.yml
+ansible-playbook -i inventory playbooks/main.yml
 ```
 
 ---
@@ -160,8 +182,8 @@ ansible-playbook -i inventories/hosts playbooks/site.yml
 
 ## 📚 Next steps
 
-- [ ] AWX integration  
-- [ ] Use Ansible Vault in production  
+- [ ] Improve AWX integration  
+- [ ] Use Ansible Vault  
 - [ ] Dynamic inventory  
 - [ ] Cloud integration (Azure / AWS)  
 - [ ] CI/CD pipelines with Ansible  
